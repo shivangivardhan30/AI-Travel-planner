@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <nav class="mini-nav">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                    </svg>
+                </div>
+                <span class="brand-name">StudyCraft</span>
+            </div>
+            <span class="nav-formula">Priority = 1 / Days Left</span>
+        </nav>
+
+        <header class="hero-card">
+            <div class="hero-content">
+                <span class="hero-eyebrow">AI Study Planner for Students</span>
+                <h1>Plan your exam prep with <em>calm &amp; clarity</em>.</h1>
+                <p class="hero-subtitle">Enter your upcoming subjects, exam dates, and daily study hours. We automatically balance your time so closer deadlines get the focus they deserve.</p>
+                <div class="hero-actions">
+                    <button type="button" id="btnSampleData" class="btn btn-royal-soft">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        Try Sample Schedule
+                    </button>
+                    <span class="hero-note">Instant allocation, donut breakdown &amp; exam calendar</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="single-column">
+            <section class="surface-card planner-card" aria-label="Study Schedule Builder">
+                <div class="card-top">
+                    <div>
+                        <h2>Build Your Schedule</h2>
+                        <p>Set your daily study capacity and add each upcoming exam.</p>
+                    </div>
+                    <span id="subjectCountBadge" class="pill-badge">1 Subject</span>
+                </div>
+
+                <form id="plannerForm" novalidate>
+                    <div class="hours-section">
+                        <div class="hours-header">
+                            <label for="totalHours">Available Study Hours Per Day</label>
+                            <div class="preset-group" role="group" aria-label="Hour presets">
+                                <button type="button" class="preset-btn" data-hours="3">3h</button>
+                                <button type="button" class="preset-btn active" data-hours="5">5h</button>
+                                <button type="button" class="preset-btn" data-hours="6">6h</button>
+                                <button type="button" class="preset-btn" data-hours="8">8h</button>
+                            </div>
+                        </div>
+                        <div class="hours-input-wrap">
+                            <input type="number" id="totalHours" min="0.5" max="24" step="0.5" required value="5" placeholder="5">
+                            <span class="hours-suffix">hours / day</span>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="subjects-block">
+                        <div class="subjects-labels">
+                            <span>Subject Name</span>
+                            <span>Exam Date</span>
+                            <span></span>
+                        </div>
+                        <div id="subjectsContainer" class="subjects-list">
+                            <div class="subject-row">
+                                <input type="text" class="subject-name" required placeholder="e.g. Data Structures (DSA)">
+                                <input type="date" class="exam-date" required>
+                                <button type="button" class="btn-remove" aria-label="Remove subject" disabled>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="formError" class="form-error hidden" role="alert"></div>
+
+                    <div class="planner-actions">
+                        <button type="button" id="btnAddSubject" class="btn btn-warm">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Subject
+                        </button>
+                        <button type="submit" id="btnGenerate" class="btn btn-primary">
+                            Generate Study Plan
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="resultsSection" class="surface-card results-card hidden" aria-label="Generated Study Plan">
+                <div class="results-header">
+                    <div>
+                        <span class="section-kicker">Personalized Output</span>
+                        <h2>Your Daily Study Plan</h2>
+                    </div>
+                    <button type="button" id="btnPrint" class="btn btn-warm btn-sm">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Download PDF
+                    </button>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric-tile">
+                        <span class="metric-label">Daily Target</span>
+                        <strong id="statTotalHours" class="metric-value">0 hrs</strong>
+                    </div>
+                    <div class="metric-tile">
+                        <span class="metric-label">Highest Priority</span>
+                        <strong id="statMostUrgent" class="metric-value">-</strong>
+                    </div>
+                    <div class="metric-tile">
+                        <span class="metric-label">Completed Today</span>
+                        <strong id="statProgress" class="metric-value">0%</strong>
+                    </div>
+                </div>
+
+                <div class="progress-bar-wrap" aria-hidden="true">
+                    <div id="progressFill" class="progress-bar-fill" style="width: 0%"></div>
+                </div>
+
+                <div class="visuals-grid">
+                    <div class="visual-box">
+                        <div class="visual-head">
+                            <h3>Time Distribution</h3>
+                            <span class="visual-caption">Share per subject</span>
+                        </div>
+                        <div class="donut-layout">
+                            <div class="donut-wrap">
+                                <svg id="donutChart" class="donut-svg" viewBox="0 0 160 160" role="img" aria-label="Study time distribution donut chart"></svg>
+                                <div class="donut-center">
+                                    <span id="donutTotalValue" class="donut-total">0h</span>
+                                    <span class="donut-sub">per day</span>
+                                </div>
+                            </div>
+                            <ul id="donutLegend" class="donut-legend"></ul>
+                        </div>
+                    </div>
+
+                    <div class="visual-box">
+                        <div class="visual-head">
+                            <h3 id="calendarTitle">Exam Calendar</h3>
+                            <div class="cal-nav">
+                                <button type="button" id="calPrev" class="cal-nav-btn" aria-label="Previous month">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                </button>
+                                <button type="button" id="calNext" class="cal-nav-btn" aria-label="Next month">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="calendar-weekdays">
+                            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                        </div>
+                        <div id="calendarGrid" class="calendar-grid"></div>
+                        <div id="calendarLegend" class="calendar-events"></div>
+                    </div>
+                </div>
+
+                <div class="view-tabs" role="tablist">
+                    <button type="button" class="tab-btn active" data-tab="daily" role="tab" aria-selected="true">Daily Breakdown &amp; Tracker</button>
+                    <button type="button" class="tab-btn" data-tab="weekly" role="tab" aria-selected="false">Weekly Timetable</button>
+                </div>
+
+                <div id="dailyView" class="schedule-list"></div>
+
+                <div id="weeklyView" class="timetable-wrap hidden">
+                    <table class="timetable">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Subject</th>
+                                <th>Study Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timetableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
